@@ -6,40 +6,32 @@
  */
 
 import { NewAppScreen } from '@react-native/new-app-screen';
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-
+import { createStackNavigator } from '@react-navigation/stack';
+import HomeScreen from './screens/HomeScreen';
+import TaskDetails from './screens/TaskDetails';
+import AddTaskScreen from './screens/AddTaskScreen';
+import AddTaskFormikScreen from './screens/AddTaskFormikScreen';
+const Stack = createStackNavigator();
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
+  // this is where we declare the routes of our page in a stack
+  // and default it to Home
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+   <NavigationContainer>
+    <Stack.Navigator initialRouteName="Home">
+      <Stack.Screen name="Home" component={HomeScreen}/>
+      <Stack.Screen name="AddTask" component={AddTaskScreen}/>
+      <Stack.Screen name="TaskDetails" component={TaskDetails}/>
+      <Stack.Screen name="AddTaskFormik" component={AddTaskFormikScreen}/>
+    </Stack.Navigator>
+   </NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
 export default App;
